@@ -1,0 +1,17 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/pspdev/pspdev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          which unzip || apt-get install -y unzip || apk add unzip
+          unzip -o UNTAMED_milestone1.zip
+          cd UNTAMED
+          make
+      - uses: actions/upload-artifact@v4
+        with:
+          name: UNTAMED
+          path: UNTAMED/EBOOT.PBP
